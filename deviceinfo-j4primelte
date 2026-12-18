@@ -1,0 +1,40 @@
+# Deviceinfo - Samsung Galaxy J4+ (j4primelte)
+deviceinfo_name="Samsung Galaxy J4+"
+deviceinfo_manufacturer="Samsung"
+deviceinfo_codename="j4primelte"
+deviceinfo_arch="armhf"
+deviceinfo_halium_version="9"
+
+# Kernel
+deviceinfo_kernel_source="https://github.com/UBPORTS-j4primelte/android_kernel_samsung_j4primelte"
+deviceinfo_kernel_source_branch="rr"
+deviceinfo_kernel_defconfig="j4primelte_caf_defconfig halium.config"
+deviceinfo_kernel_clang_compile="false"
+deviceinfo_kernel_image_name="Image.gz-dtb"
+deviceinfo_kernel_cmdline="console=null androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 androidboot.selinux=permissive"
+
+# Boot image
+deviceinfo_bootimg_qcdt="true"
+deviceinfo_bootimg_header_version="0"
+# deviceinfo_bootimg_partition_size="TODO"
+deviceinfo_ramdisk_compression="gzip"
+
+# Flash offsets
+deviceinfo_flash_pagesize="2048"
+# deviceinfo_flash_offset_base="0x80000000"
+# deviceinfo_flash_offset_kernel="0x00008000"
+# deviceinfo_flash_offset_ramdisk="0x01000000"
+# deviceinfo_flash_offset_second="0x00f00000"
+# deviceinfo_flash_offset_tags="0x00000100"
+
+# DTB
+# deviceinfo_dtb="TODO"
+
+# Rootfs
+deviceinfo_ubuntu_touch_release="xenial"
+# deviceinfo_system_partition_size="TODO"
+# deviceinfo_rootfs_image_size="TODO"
+
+# Recovery
+# deviceinfo_has_recovery_partition="true"
+# deviceinfo_recovery_partition_size="TODO"
