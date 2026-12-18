@@ -4,31 +4,38 @@ deviceinfo_manufacturer="Samsung"
 deviceinfo_codename="j4primelte"
 deviceinfo_arch="armhf"
 deviceinfo_halium_version="9"
+deviceinfo_ubuntu_touch_release="xenial"
 
 # Kernel
+deviceinfo_kernel_arch="arm"
 deviceinfo_kernel_source="https://github.com/UBPORTS-j4primelte/android_kernel_samsung_j4primelte"
 deviceinfo_kernel_source_branch="rr"
-deviceinfo_kernel_defconfig="j4primelte_caf_defconfig halium.config"
+deviceinfo_kernel_defconfig="j4primelte_caf_defconfig"
+deviceinfo_kernel_config_fragment="halium.config"
 deviceinfo_kernel_clang_compile="false"
-deviceinfo_kernel_image_name="Image.gz-dtb"
+deviceinfo_kernel_image_name="zImage-dtb"
 deviceinfo_kernel_cmdline="console=null androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 androidboot.selinux=permissive"
 
 # Boot image
-deviceinfo_bootimg_qcdt="true"
 deviceinfo_bootimg_header_version="0"
 # deviceinfo_bootimg_partition_size="TODO"
 deviceinfo_ramdisk_compression="gzip"
 
-# Flash offsets
+# Flash offsets (read from boot_stock_u2.img; Android boot header v0)
 deviceinfo_flash_pagesize="2048"
-# deviceinfo_flash_offset_base="0x80000000"
-# deviceinfo_flash_offset_kernel="0x00008000"
-# deviceinfo_flash_offset_ramdisk="0x01000000"
-# deviceinfo_flash_offset_second="0x00f00000"
-# deviceinfo_flash_offset_tags="0x00000100"
+deviceinfo_flash_offset_base="0x80000000"
+deviceinfo_flash_offset_kernel="0x00008000"
+deviceinfo_flash_offset_ramdisk="0x02000000"
+deviceinfo_flash_offset_second="0x00f00000"
+deviceinfo_flash_offset_tags="0x01e00000"
 
 # DTB
-# deviceinfo_dtb="TODO"
+# The kernel build produces zImage-dtb and appends all six SEA-open J4+ DTBs.
+# CONFIG_MACH_J4PRIMELTE_SEA_OPEN selects r00/r01/r02/r03/r04/r06 in
+# kernel/arch/arm/boot/dts/samsung/msm8917/Makefile. The stock U2 image
+# confirms board-id 8 revisions 0, 1, 2, 3, 4 and 6. Do not set
+# deviceinfo_bootimg_dt: the stock v0 boot header has dt_size=0 and DTBs
+# are carried appended to the kernel image, not in a separate boot-image DT area.
 
 # Rootfs
 deviceinfo_ubuntu_touch_release="xenial"

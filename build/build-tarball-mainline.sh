@@ -22,7 +22,9 @@ elif [[ -d "$dir/system/opt/halium-overlay" && -d "$dir/system/usr/share/halium-
     exit 1
 fi
 
-cp -av overlay/* "${dir}/"
+if [ -d overlay/system ]; then
+    cp -av overlay/system/. "${dir}/system/"
+fi
 
 if [ -e "${HERE}/${deviceinfo_ubuntu_touch_release}-overlay" ]; then
     cp -a ${HERE}/${deviceinfo_ubuntu_touch_release}-overlay/system/* $dir/system/

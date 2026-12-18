@@ -29,7 +29,11 @@ if [ -n "$deviceinfo_kernel_clang_compile" ] && $deviceinfo_kernel_clang_compile
     fi
 fi
 
-: "${CROSS_COMPILE:=${kernel_arch}-linux-android-}"
+if [ "$ARCH" = "arm" ]; then
+    : "${CROSS_COMPILE:=arm-linux-androideabi-}"
+else
+    : "${CROSS_COMPILE:=${kernel_arch}-linux-android-}"
+fi
 export ARCH CLANG_TRIPLE CROSS_COMPILE
 
 if [ "$ARCH" == "arm64" ]; then
@@ -37,6 +41,7 @@ if [ "$ARCH" == "arm64" ]; then
     export CROSS_COMPILE_ARM32
 fi
 MAKEOPTS=""
+JOBS=${JOBS:-2}
 if [ -n "$CC" ]; then
     MAKEOPTS="CC=$CC"
 fi
@@ -58,10 +63,19 @@ fi
 
 cd "$KERNEL_DIR"
 make O="$OUT" $MAKEOPTS $deviceinfo_kernel_defconfig
+if [ -n "$deviceinfo_kernel_config_fragment" ]; then
+    CONFIG_FRAGMENT="$KERNEL_DIR/arch/$ARCH/configs/$deviceinfo_kernel_config_fragment"
+    if [ ! -f "$CONFIG_FRAGMENT" ]; then
+        echo "Kernel config fragment not found: $CONFIG_FRAGMENT" >&2
+        exit 1
+    fi
+    "$KERNEL_DIR/scripts/kconfig/merge_config.sh" -m -O "$OUT" "$OUT/.config" "arch/$ARCH/configs/$deviceinfo_kernel_config_fragment"
+    make O="$OUT" $MAKEOPTS olddefconfig
+fi
 if ${MENUCONFIG:-false}; then
     make O="$OUT" $MAKEOPTS menuconfig
 fi
-make O="$OUT" $MAKEOPTS -j$(nproc --all)
+make O="$OUT" $MAKEOPTS -j"$JOBS"
 if [ "$deviceinfo_kernel_disable_modules" != "true" ]
 then
     make O="$OUT" $MAKEOPTS INSTALL_MOD_STRIP=1 INSTALL_MOD_PATH="$INSTALL_MOD_PATH" modules_install
